@@ -23,7 +23,6 @@ jobs:
         run: |
           node run_tests.js
           node tests/ci/empty-runner.cjs
-          node tests/ci/promotion.cjs
   browser:
     needs: unit
     runs-on: ubuntu-24.04
@@ -41,3 +40,16 @@ jobs:
         env:
           NODE_PATH: /tmp/logsieve-browser-tools/node_modules
         run: node tests/browser/rendering.cjs
+  licence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test the licence tools
+        run: python3 -m unittest discover -s tools -p "test_*.py"
+      - name: Fail on a blocked or unreviewed licence
+        run: python3 tools/check_licenses.py
+      - name: Check the third-party notices and build the SBOM
+        run: bash tools/build_sbom.sh

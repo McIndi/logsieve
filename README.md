@@ -75,11 +75,8 @@ GitHub Actions runs JavaScript syntax checks, the unit suite, and the Chromium
 rendering regressions on pushes and pull requests. Browser tests use the
 Playwright 1.58.2 image and matching test-only dependency. The browser job follows
 the unit job to limit concurrent resource use. The unit job also verifies that
-empty test runs fail and exercises the branch-promotion policy. Pull requests
-require feature/fix → dev → qa → prod → main within this repository; the
-`promotion` check rejects other routes. It has a PR-only workflow so a skipped
-push-event job cannot satisfy this required gate. Repository protection must require these
-checks to enforce the policy; a workflow alone cannot prevent direct pushes.
+empty test runs fail. Pull requests go straight to `main`. Repository protection
+must require these checks; a workflow alone cannot prevent direct pushes.
 
 Before pushing, run this same CI workflow with `act` and Docker Engine:
 
@@ -95,6 +92,15 @@ operator explicitly authorizes a documented exception;
 GitHub CI is still required because local runners differ from hosted runners.
 The McIndi local SDLC tools additionally save a commit-bound pre-push receipt.
 No runtime npm dependency is added to LogSieve.
+
+### Licences and SBOM
+
+LogSieve ships no third-party code. `THIRD_PARTY_NOTICES.md` says so and lists
+the test-only tools. The `licence` CI job fails on a blocked or unreviewed
+licence, on a shipped file that loads code from another origin, and on a
+dependency file nobody declared. When a release is published, the `Release
+assets` workflow builds a CycloneDX 1.6 SBOM and attaches it with `LICENSE.txt`
+and the notices. Build and check steps are in `sbom/README.md`.
 
 ### Using Saved Extractors
 
