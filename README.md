@@ -96,6 +96,15 @@ GitHub CI is still required because local runners differ from hosted runners.
 The McIndi local SDLC tools additionally save a commit-bound pre-push receipt.
 No runtime npm dependency is added to LogSieve.
 
+### Licences and SBOM
+
+LogSieve ships no third-party code. `THIRD_PARTY_NOTICES.md` says so and lists
+the test-only tools. The `licence` CI job fails on a blocked or unreviewed
+licence, on a shipped file that loads code from another origin, and on a
+dependency file nobody declared. When a release is published, the `Release
+assets` workflow builds a CycloneDX 1.6 SBOM and attaches it with `LICENSE.txt`
+and the notices. Build and check steps are in `sbom/README.md`.
+
 ### Using Saved Extractors
 
 1. Click **"+ New Extractor"** to create a regex pattern
