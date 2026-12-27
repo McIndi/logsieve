@@ -23,7 +23,6 @@ jobs:
         run: |
           node run_tests.js
           node tests/ci/empty-runner.cjs
-          node tests/ci/promotion.cjs
   browser:
     needs: unit
     runs-on: ubuntu-24.04
